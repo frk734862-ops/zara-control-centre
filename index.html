@@ -72,90 +72,105 @@ ZARA Voice Control is an early browser-based version. Microphone and speech feat
 </main>
 
 <script>
-function speak(message){
-  document.getElementById("status").textContent=message;
-  if(!("speechSynthesis" in window)) return;
+function speak(message) {
+  document.getElementById("status").textContent = message;
+
+  if (!("speechSynthesis" in window)) return;
 
   window.speechSynthesis.cancel();
-  const speech=new SpeechSynthesisUtterance(message);
-  speech.lang="ta-IN";
-  speech.rate=0.9;
 
-  const voices=window.speechSynthesis.getVoices();
-  const tamilVoice=voices.find(v=>v.lang.toLowerCase().startsWith("ta"));
-  if(tamilVoice) speech.voice=tamilVoice;
-
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "ta-IN";
+  speech.rate = 0.9;
   window.speechSynthesis.speak(speech);
 }
 
-function listen(){
-  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-  if(!Recognition){
-    speak("இந்த browser-ல் voice recognition support இல்லை.");
+  if (!Recognition) {
+    speak("Voice recognition support இல்லை");
     return;
   }
 
-  const recognition=new Recognition();
-  recognition.lang="ta-IN";
-  recognition.continuous=false;
-  recognition.interimResults=false;
+  const recognition = new Recognition();
 
-  document.getElementById("status").textContent="கேட்டுக்கொண்டிருக்கிறேன்...";
-  document.getElementById("heard").textContent="";
+  // English voice commands
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
 
-  recognition.onresult=function(event){
-    const original=event.results[0][0].transcript;
-    const command=original.toLowerCase()
-      .normalize("NFC")
-      .replace(/[\s.,!?।]/g,"");
+  document.getElementById("status").textContent =
+    "Listening...";
 
-    document.getElementById("heard").textContent="நீங்கள் சொன்னது: "+original;
+  document.getElementById("heard").textContent = "";
 
-    if(
-      command.includes("chatgpt") ||
-      command.includes("சாட்ஜிபிடி") ||
-      command.includes("சர்ச்குட்டி")
-    ){
-      speak("ChatGPT திறக்கிறேன்");
-      setTimeout(()=>window.location.href="https://chatgpt.com/",1000);
+  recognition.onresult = function(event) {
+    const original =
+      event.results[0][0].transcript.trim();
 
-    }else if(
-      command.includes("gemini") ||
-      command.includes("ஜெமினி")
-    ){
-      speak("Gemini திறக்கிறேன்");
-      setTimeout(()=>window.location.href="https://gemini.google.com/",1000);
+    const command = original
+      .toLowerCase()
+      .replace(/[.,!?]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
 
-    }else if(
-      command.includes("instagram") ||
-      command.includes("இன்ஸ்டாகிராம்") ||
-      command.includes("இன்ஸ்டா")
-    ){
-      speak("Instagram திறக்கிறேன்");
-      setTimeout(()=>window.location.href="https://www.instagram.com/",1000);
+    document.getElementById("heard").textContent =
+      "You said: " + original;
 
-    }else if(
-      command.includes("youtube") ||
-      command.includes("யூடியூப்")
-    ){
-      speak("YouTube திறக்கிறேன்");
-      setTimeout(()=>window.location.href="https://www.youtube.com/",1000);
+    // Only commands starting with OPEN are accepted
+    if (!command.startsWith("open ")) {
+      speak("Please say Open followed by app name");
+      return;
+    }
 
-    }else if(command.includes("claude") || command.includes("க்ளாட்")){
-      speak("Claude திறக்கிறேன்");
-      setTimeout(()=>window.location.href="https://claude.ai/",1000);
+    const app = command.substring(5).trim();
 
-    }else{
-      speak("இந்த கட்டளை இன்னும் தெரியவில்லை. மீண்டும் முயற்சி செய்யுங்கள்.");
+    const apps = {
+      "instagram": "https://www.instagram.com/",
+      "whatsapp": "https://www.whatsapp.com/",
+      "chatgpt": "https://chatgpt.com/",
+      "gemini": "https://gemini.google.com/",
+      "claude": "https://claude.ai/",
+      "youtube": "https://www.youtube.com/",
+      "youtube studio": "https://studio.youtube.com/",
+      "facebook": "https://www.facebook.com/",
+      "telegram": "https://web.telegram.org/",
+      "snapchat": "https://www.snapchat.com/",
+      "gmail": "https://mail.google.com/",
+      "google drive": "https://drive.google.com/",
+      "google maps": "https://maps.google.com/",
+      "google photos": "https://photos.google.com/",
+      "canva": "https://www.canva.com/",
+      "capcut": "https://www.capcut.com/",
+      "metricool": "https://metricool.com/",
+      "make": "https://www.make.com/"
+    };
+
+    if (apps[app]) {
+      speak("Opening " + app);
+      setTimeout(function() {
+        window.location.href = apps[app];
+      }, 700);
+    } else {
+      speak("App command not available");
     }
   };
 
-  recognition.onerror=function(){
-    speak("மைக்ரோஃபோனை சரிபார்க்கவும்.");
+  recognition.onerror = function(event) {
+    document.getElementById("status").textContent =
+      "Voice error: " + event.error;
+
+    speak("Voice recognition error");
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  } catch (error) {
+    speak("Please try again");
+  }
 }
 </script>
 
