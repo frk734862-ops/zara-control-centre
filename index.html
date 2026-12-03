@@ -242,6 +242,113 @@ function listen(){
  recognition.start();
 }
 </script>
+<section id="zara-brain" style="background:#101216;color:#fff;padding:20px;border-radius:18px;margin:20px 0;font-family:Arial">
+  <h2>🧠 ZARA BRAIN CENTRE</h2>
+  <p>One Question. Three AI. One Final Answer.</p>
 
+  <select id="zLang" style="padding:12px;width:100%;margin:8px 0">
+    <option value="ta-IN">தமிழ் Voice</option>
+    <option value="en-IN">English Voice</option>
+  </select>
+
+  <textarea id="zQuestion" placeholder="உன் கேள்வியை இங்கே கேள் அல்லது type செய்..." style="width:100%;height:90px;padding:12px;box-sizing:border-box"></textarea>
+
+  <button onclick="zListen()" style="padding:12px;margin:5px">🎙️ Speak</button>
+  <button onclick="zCopyQuestion()" style="padding:12px;margin:5px">Copy Question</button>
+
+  <h3>1. AI Analysis</h3>
+  <button onclick="zOpenAI('chatgpt')">Open ChatGPT</button>
+  <button onclick="zOpenAI('gemini')">Open Gemini</button>
+  <button onclick="zOpenAI('claude')">Open Claude</button>
+
+  <h3>2. Paste AI Answers</h3>
+  <label>ChatGPT Answer</label>
+  <textarea id="zA1" style="width:100%;height:75px"></textarea>
+  <label>Gemini Answer</label>
+  <textarea id="zA2" style="width:100%;height:75px"></textarea>
+  <label>Claude Answer</label>
+  <textarea id="zA3" style="width:100%;height:75px"></textarea>
+
+  <button onclick="zFinal()" style="padding:14px;background:#c5c5c5;color:#000;margin-top:12px;width:100%;font-weight:bold">
+    ✨ Create Final Analysis Prompt
+  </button>
+  <p id="zStatus"></p>
+</section>
+
+<script>
+function zListen() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert("Voice recognition not supported. Try Chrome.");
+    return;
+  }
+  const r = new SR();
+  r.lang = document.getElementById("zLang").value;
+  r.onresult = e => {
+    document.getElementById("zQuestion").value =
+      e.results[0][0].transcript;
+  };
+  r.onerror = e => alert("Voice error: " + e.error);
+  r.start();
+}
+
+async function zCopy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById("zStatus").textContent = "Copied!";
+  } catch {
+    document.getElementById("zStatus").textContent =
+      "Copy failed. Please select and copy manually.";
+  }
+}
+
+function zCopyQuestion() {
+  const q = document.getElementById("zQuestion").value.trim();
+  if (!q) return alert("Enter your question first.");
+  zCopy(q);
+}
+
+function zOpenAI(name) {
+  const urls = {
+    chatgpt: "https://chatgpt.com/",
+    gemini: "https://gemini.google.com/",
+    claude: "https://claude.ai/"
+  };
+  const q = document.getElementById("zQuestion").value.trim();
+  if (!q) return alert("Enter your question first.");
+  zCopy(q);
+  window.open(urls[name], "_blank");
+}
+
+function zFinal() {
+  const q = document.getElementById("zQuestion").value.trim();
+  const a = document.getElementById("zA1").value.trim();
+  const b = document.getElementById("zA2").value.trim();
+  const c = document.getElementById("zA3").value.trim();
+
+  if (!q || !a || !b || !c)
+    return alert("Question and all three AI answers are required.");
+
+  const prompt = `Act as ZARA, an independent AI answer evaluator.
+
+Question: ${q}
+
+ChatGPT answer:
+${a}
+
+Gemini answer:
+${b}
+
+Claude answer:
+${c}
+
+Compare all three answers. Identify agreements, disagreements and factual errors. Do not assume majority vote means truth. If needed, say what needs verification. Give one clear, accurate final answer in the same language as the question.`;
+
+  zCopy(prompt);
+  window.open("https://chatgpt.com/", "_blank");
+  document.getElementById("zStatus").textContent =
+    "Final analysis prompt copied. Paste it into ChatGPT.";
+}
+</script>
 </body>
 </html>
