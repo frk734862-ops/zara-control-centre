@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ZARA Control Centre</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--line:#303030;--muted:#a6a6a6;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242424 0,#090909 45%);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:26px 18px 40px}.brand{text-align:center;padding:20px 8px 24px}.brand h1{font-size:42px;letter-spacing:.22em;margin:0 0 6px}.brand p{color:var(--muted);font-size:11px;letter-spacing:.2em;margin:0}.status{display:inline-block;border:1px solid #555;border-radius:99px;padding:6px 12px;color:#ddd;font-size:12px;margin-top:16px}
+h2{font-size:14px;letter-spacing:.12em;color:#cfcfcf;margin:24px 2px 12px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+a.tile{display:flex;flex-direction:column;gap:7px;text-decoration:none;color:var(--white);background:linear-gradient(145deg,#1b1b1b,#111);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:94px}
+a.tile:active{background:#292929}.icon{font-size:22px}.name{font-weight:650}.desc{font-size:12px;color:var(--muted)}
+.note{border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted);font-size:12px;line-height:1.5;margin-top:22px}
+footer{text-align:center;color:#777;font-size:11px;margin-top:24px;letter-spacing:.08em}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand">
+<h1>ZARA</h1>
+<p>PERSONAL AI CONTROL CENTRE</p>
+<div class="status">BLACK EDITION · DASHBOARD v1</div>
+</header>
+
+<h2>AI Assistants</h2>
+<section class="grid">
+<a class="tile" href="https://chatgpt.com/"><span class="icon">✦</span><span class="name">ChatGPT</span><span class="desc">AI assistant</span></a>
+<a class="tile" href="https://gemini.google.com/"><span class="icon">✧</span><span class="name">Gemini</span><span class="desc">Google AI assistant</span></a>
+<a class="tile" href="https://claude.ai/"><span class="icon">◈</span><span class="name">Claude</span><span class="desc">AI assistant</span></a>
+</section>
+
+<h2>Automation & Workspace</h2>
+<section class="grid">
+<a class="tile" href="https://www.make.com/"><span class="icon">⚙</span><span class="name">Make</span><span class="desc">Automation scenarios</span></a>
+<a class="tile" href="https://drive.google.com/"><span class="icon">▣</span><span class="name">Google Drive</span><span class="desc">Files and projects</span></a>
+<a class="tile" href="https://sheets.google.com/"><span class="icon">▦</span><span class="name">Google Sheets</span><span class="desc">Task tracker</span></a>
+</section>
+
+<h2>BLACK Creator Tools</h2>
+<section class="grid">
+<a class="tile" href="https://www.instagram.com/black_edits_official_/"><span class="icon">◎</span><span class="name">Instagram</span><span class="desc">BLACK editing profile</span></a>
+<a class="tile" href="https://metricool.com/"><span class="icon">◉</span><span class="name">Metricool</span><span class="desc">Social analytics</span></a>
+<a class="tile" href="https://helpx.adobe.com/premiere-pro/tutorials.html"><span class="icon">▶</span><span class="name">Premiere Pro</span><span class="desc">Editing learning</span></a>
+</section>
+
+<div class="note"><strong>Note:</strong> This is your first dashboard version. The tiles open the selected services; they do not yet connect the services together or provide automatic phone control. We can add verified integrations and voice workflows step by step.</div>
+<footer>ZARA · YOUR CONTROL CENTRE</footer>
+</main>
+</body>
+</html>
