@@ -1,179 +1,247 @@
-
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>ZARA Control Centre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>ZARA | AI Control Centre</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
-main{max-width:760px;margin:auto;padding:25px 18px}
-header{text-align:center;padding:25px 8px}
-h1{font-size:42px;letter-spacing:8px;margin:10px}
-header p{color:#aaa;letter-spacing:2px;font-size:12px}
-.status{color:#ccc;font-size:11px;letter-spacing:3px}
-h2{font-size:14px;color:#ccc;margin:25px 2px 12px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:white;background:#171717;border:1px solid #333;border-radius:14px;padding:18px}
-.tile:active{background:#303030}
-.name{font-weight:bold}
-.desc{font-size:12px;color:#aaa}
-.voice{margin:15px 0;padding:22px;background:#171717;border:1px solid #444;border-radius:18px;text-align:center}
-#mic{background:#eee;color:#111;border:0;border-radius:50%;width:75px;height:75px;font-size:30px}
-#mic:active{background:#aaa}
-#status{color:#bbb;font-size:13px;margin:14px 0}
-#heard{color:#fff;min-height:24px;font-size:14px}
-.note{color:#999;font-size:12px;line-height:1.6;margin-top:22px}
-footer{text-align:center;color:#666;font-size:11px;margin-top:30px}
+body{
+ margin:0;background:#101114;color:#f5f5f5;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 20px;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #303137;
+}
+.logo{font-size:30px;font-weight:800;letter-spacing:5px}
+.sub{font-size:10px;color:#999;letter-spacing:2px}
+.status{font-size:11px;color:#9cdbb0}
+main{max-width:1050px;margin:auto;padding:22px 16px}
+.welcome{
+ background:linear-gradient(135deg,#24252a,#15161a);
+ padding:25px;border:1px solid #393a40;
+ border-radius:17px;margin-bottom:25px;
+}
+.welcome h1{margin:0 0 10px;font-size:25px}
+.welcome p{color:#aaa;font-size:14px}
+.section-title{font-size:16px;margin:27px 0 13px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
+.card{
+ background:#1b1c21;border:1px solid #33343a;
+ border-radius:14px;padding:19px;
+ text-decoration:none;color:white;
+ display:block;transition:.2s;
+}
+.card:active{background:#303138}
+.card .emoji{font-size:25px}
+.card h3{font-size:14px;margin:13px 0 6px}
+.card p{font-size:11px;color:#999;margin:0;line-height:1.6}
+.voice{
+ margin-top:25px;background:#202126;
+ border:1px solid #44454b;border-radius:17px;
+ padding:22px;text-align:center;
+}
+.mic{
+ width:65px;height:65px;border-radius:50%;
+ border:1px solid #aaa;background:#eee;color:#111;
+ font-size:27px;margin:14px auto;cursor:pointer;
+}
+#status{font-size:13px;color:#bbb;min-height:20px}
+#heard{font-size:12px;color:#aaa}
+footer{text-align:center;color:#666;font-size:11px;padding:30px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
+
 <body>
-<main>
+
 <header>
-<h1>ZARA</h1>
-<p>PERSONAL AI CONTROL CENTRE</p>
-<div class="status">BLACK EDITION · V2</div>
+ <div>
+  <div class="logo">ZARA</div>
+  <div class="sub">PERSONAL AI CONTROL CENTRE</div>
+ </div>
+ <div class="status">● ONLINE</div>
 </header>
 
-<div class="voice">
-<h2> ZARA VOICE CONTROL </h2>
-<button id="mic" onclick="listen()">🎙️</button>
-<div id="status">Microphone ready</div>
-<div id="heard">Speak in Tamil</div>
-</div>
+<main>
 
-<h2>AI Assistants</h2>
-<section class="grid">
-<a class="tile" href="https://chatgpt.com/"><span class="name">ChatGPT</span><span class="desc">AI Assistant</span></a>
-<a class="tile" href="https://gemini.google.com/"><span class="name">Gemini</span><span class="desc">AI Assistant</span></a>
-<a class="tile" href="https://claude.ai/"><span class="name">Claude</span><span class="desc">AI Assistant</span></a>
-</section>
+ <section class="welcome">
+  <h1>Welcome to ZARA</h1>
+  <p>Your personal AI workspace. Everything important in one place.</p>
+  <p>Think smarter. Create better. Work faster.</p>
+ </section>
 
-<h2>Automation & Workspace</h2>
-<section class="grid">
-<a class="tile" href="https://www.make.com/"><span class="name">Make</span><span class="desc">Automation</span></a>
-<a class="tile" href="https://drive.google.com/"><span class="name">Google Drive</span><span class="desc">Files and projects</span></a>
-<a class="tile" href="https://sheets.google.com/"><span class="name">Google Sheets</span><span class="desc">Task tracker</span></a>
-</section>
+ <h2 class="section-title">01 — AI COMMAND CENTRE</h2>
+ <div class="grid">
+  <a class="card" href="https://chatgpt.com/" target="_blank">
+   <div class="emoji">🤖</div><h3>ChatGPT</h3>
+   <p>AI Assistant · Ideas · Writing</p>
+  </a>
+  <a class="card" href="https://gemini.google.com/" target="_blank">
+   <div class="emoji">✨</div><h3>Gemini</h3>
+   <p>Google AI Assistant</p>
+  </a>
+  <a class="card" href="https://claude.ai/" target="_blank">
+   <div class="emoji">🧠</div><h3>Claude</h3>
+   <p>AI Thinking · Writing · Research</p>
+  </a>
+ </div>
 
-<h2>BLACK Creator Tools</h2>
-<section class="grid">
-<a class="tile" href="https://www.instagram.com/black_edits_official_/"><span class="name">Instagram</span><span class="desc">BLACK editing profile</span></a>
-<a class="tile" href="https://metricool.com/"><span class="name">Metricool</span><span class="desc">Social media tools</span></a>
-<a class="tile" href="https://helpx.adobe.com/premiere-pro/tutorials.html"><span class="name">Premiere Pro</span><span class="desc">Editing tutorials</span></a>
-</section>
+ <h2 class="section-title">02 — CREATOR CENTRE</h2>
+ <div class="grid">
+  <a class="card" href="https://www.instagram.com/black_edits_official_/" target="_blank">
+   <div class="emoji">📸</div><h3>Instagram</h3>
+   <p>BLACK · Creator Profile</p>
+  </a>
+  <a class="card" href="https://metricool.com/" target="_blank">
+   <div class="emoji">📊</div><h3>Metricool</h3>
+   <p>Social Media Analytics</p>
+  </a>
+  <a class="card" href="https://www.youtube.com/results?search_query=premiere+pro+tutorial" target="_blank">
+   <div class="emoji">🎬</div><h3>Editing Centre</h3>
+   <p>Premiere Pro · Editing Learning</p>
+  </a>
+  <a class="card" href="https://www.canva.com/" target="_blank">
+   <div class="emoji">🎨</div><h3>Canva</h3>
+   <p>Design · Thumbnails · Graphics</p>
+  </a>
+ </div>
 
-<div class="note">
-ZARA Voice Control is an early browser-based version. Microphone and speech features depend on browser support and permissions.
-</div>
-<footer>ZARA · YOUR CONTROL CENTRE</footer>
+ <h2 class="section-title">03 — AUTOMATION CENTRE</h2>
+ <div class="grid">
+  <a class="card" href="https://www.make.com/" target="_blank">
+   <div class="emoji">⚙️</div><h3>Make</h3>
+   <p>Workflow Automation</p>
+  </a>
+  <a class="card" href="https://drive.google.com/" target="_blank">
+   <div class="emoji">☁️</div><h3>Google Drive</h3>
+   <p>Files · Documents · Storage</p>
+  </a>
+  <a class="card" href="https://sheets.google.com/" target="_blank">
+   <div class="emoji">📑</div><h3>Google Sheets</h3>
+   <p>Data · Calculations · Tracking</p>
+  </a>
+ </div>
+
+ <h2 class="section-title">04 — ZARA VOICE</h2>
+ <section class="voice">
+  <h3>ZARA Voice Assistant</h3>
+  <p style="color:#999;font-size:12px">
+   Tap the microphone and speak a command
+  </p>
+  <button class="mic" onclick="listen()">🎙️</button>
+  <div id="status">Ready to listen</div>
+  <div id="heard"></div>
+ </section>
+
+ <h2 class="section-title">05 — BUSINESS CENTRE</h2>
+ <div class="grid">
+  <a class="card" href="https://chatgpt.com/" target="_blank">
+   <div class="emoji">💼</div><h3>Business Planning</h3>
+   <p>Business Ideas · Strategy</p>
+  </a>
+  <a class="card" href="https://sheets.google.com/" target="_blank">
+   <div class="emoji">💰</div><h3>Finance Tracker</h3>
+   <p>Income · Expenses · Budget</p>
+  </a>
+ </div>
+
+ <h2 class="section-title">06 — PRODUCTIVITY CENTRE</h2>
+ <div class="grid">
+  <a class="card" href="https://calendar.google.com/" target="_blank">
+   <div class="emoji">📅</div><h3>Calendar</h3>
+   <p>Schedule · Daily Planning</p>
+  </a>
+  <a class="card" href="https://keep.google.com/" target="_blank">
+   <div class="emoji">📝</div><h3>Notes</h3>
+   <p>Ideas · Quick Notes</p>
+  </a>
+  <a class="card" href="https://mail.google.com/" target="_blank">
+   <div class="emoji">✉️</div><h3>Gmail</h3>
+   <p>Email Workspace</p>
+  </a>
+ </div>
+
 </main>
 
+<footer>
+ ZARA AI CONTROL CENTRE · VERSION 2.0
+</footer>
+
 <script>
-function speak(message) {
-  document.getElementById("status").textContent = message;
+function speak(message){
+ const status=document.getElementById("status");
+ status.textContent=message;
 
-  if (!("speechSynthesis" in window)) return;
-
+ if("speechSynthesis" in window){
+  const speech=new SpeechSynthesisUtterance(message);
+  speech.lang="en-IN";
   window.speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(message);
-  speech.lang = "ta-IN";
-  speech.rate = 0.9;
   window.speechSynthesis.speak(speech);
+ }
 }
 
-function listen() {
-  const Recognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+function listen(){
+ const Recognition=
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
-  if (!Recognition) {
-    speak("Voice recognition support இல்லை");
-    return;
-  }
+ if(!Recognition){
+  speak("Voice recognition is not supported in this browser");
+  return;
+ }
 
-  const recognition = new Recognition();
+ const recognition=new Recognition();
+ recognition.lang="en-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
 
-  // English voice commands
-  recognition.lang = "en-IN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
+ document.getElementById("status").textContent="Listening...";
+ document.getElementById("heard").textContent="";
 
-  document.getElementById("status").textContent =
-    "Listening...";
+ recognition.onresult=function(event){
+  const command=event.results[0][0].transcript
+   .toLowerCase().trim();
 
-  document.getElementById("heard").textContent = "";
+  document.getElementById("heard").textContent=
+   "You said: "+command;
 
-  recognition.onresult = function(event) {
-    const original =
-      event.results[0][0].transcript.trim();
-
-    const command = original
-      .toLowerCase()
-      .replace(/[.,!?]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    document.getElementById("heard").textContent =
-      "You said: " + original;
-
-    // Only commands starting with OPEN are accepted
-    if (!command.startsWith("open ")) {
-      speak("Please say Open followed by app name");
-      return;
-    }
-
-    const app = command.substring(5).trim();
-
-    const apps = {
-      "instagram": "https://www.instagram.com/",
-      "whatsapp": "whatsapp://",
-      "chatgpt": "https://chatgpt.com/",
-      "gemini": "https://gemini.google.com/",
-      "claude": "https://claude.ai/",
-      "youtube": "https://www.youtube.com/",
-      "youtube studio": "https://studio.youtube.com/",
-      "facebook": "https://www.facebook.com/",
-      "telegram": "https://web.telegram.org/",
-      "snapchat": "https://www.snapchat.com/",
-      "gmail": "https://mail.google.com/",
-      "google drive": "https://drive.google.com/",
-      "google maps": "https://maps.google.com/",
-      "google photos": "https://photos.google.com/",
-      "canva": "https://www.canva.com/",
-      "capcut": "https://www.capcut.com/",
-      "metricool": "https://metricool.com/",
-      "make": "https://www.make.com/"
-    };
-
-    if (apps[app]) {
-      speak("Opening " + app);
-      setTimeout(function() {
-        window.location.href = apps[app];
-      }, 700);
-    } else {
-      speak("App command not available");
-    }
+  const links={
+   "open chatgpt":"https://chatgpt.com/",
+   "open gemini":"https://gemini.google.com/",
+   "open claude":"https://claude.ai/",
+   "open instagram":"https://www.instagram.com/black_edits_official_/",
+   "open metricool":"https://metricool.com/",
+   "open make":"https://www.make.com/",
+   "open drive":"https://drive.google.com/",
+   "open sheets":"https://sheets.google.com/",
+   "open calendar":"https://calendar.google.com/"
   };
 
-  recognition.onerror = function(event) {
-    document.getElementById("status").textContent =
-      "Voice error: " + event.error;
-
-    speak("Voice recognition error");
-  };
-
-  try {
-    recognition.start();
-  } catch (error) {
-    speak("Please try again");
+  if(links[command]){
+   speak("Opening "+command.replace("open ",""));
+   window.open(links[command],"_blank");
+  }else{
+   speak("Command not available");
   }
+ };
+
+ recognition.onerror=function(event){
+  document.getElementById("status").textContent=
+   "Voice error: "+event.error;
+ };
+
+ recognition.start();
 }
 </script>
-
 
 </body>
 </html>
